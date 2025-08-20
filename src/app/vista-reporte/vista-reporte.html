@@ -1,0 +1,82 @@
+<div class="container-fluid text-center">
+
+
+    <p class="fw-semibold custom-spacing mb-5">
+        Generador de reporte de eventos
+    </p>
+
+
+
+    <div class="container text-center">
+
+        <div class="row">
+
+            <div class="col">
+
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Seleccione fecha inicial</mat-label>
+                    <input matInput [matDatepicker]="picker_inicial" (dateChange)="fechaInicial($event)">
+                    <mat-datepicker-toggle matSuffix [for]="picker_inicial"></mat-datepicker-toggle>
+                    <mat-datepicker #picker_inicial></mat-datepicker>
+                </mat-form-field>
+
+
+
+            </div>
+
+            <div class="col">
+                <mat-form-field appearance="fill">
+                    <mat-label>Seleccione fecha final</mat-label>
+                    <input matInput [matDatepicker]="picker_final" (dateChange)="fechaFinal($event)">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker_final"></mat-datepicker-toggle>
+                    <mat-datepicker #picker_final></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+
+        <div class="example-button-row ">
+            <button matButton="filled" (click)="obtenerEventos()">Obtener eventos</button>
+        </div>
+
+
+
+<div class="container mt-4">
+
+    
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">Nombre</th>
+      <th scope="col">Organizador</th>
+      <th scope="col">Fecha</th>
+      <th scope="col">Participantes</th>
+    </tr>
+
+  </thead>
+  <tbody>
+    <tr>
+      <td>9º CIRCUITO DE LA LUNA HIPICA ALCALA 3</td>
+      <td>{{NombrePrueba()}}</td>
+      <td>{{this.miFechaManejo.getfechaFinalEvento}}</td>
+      <td>{{total()}}</td>
+    </tr>
+   
+  </tbody>
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+    </div>
+    
